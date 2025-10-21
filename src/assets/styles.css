@@ -1,0 +1,247 @@
+/* ========================================
+   THEME DEFINITIONS - Add new themes here
+   ======================================== */
+
+/* Day Theme */
+[data-theme="day"] {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    --border-color: #e2e8f0;
+    --hover-color: #f1f5f9;
+}
+
+/* Night Theme */
+[data-theme="night"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f5f5f5;
+    --primary-color: #3b82f6;
+    --secondary-color: #94a3b8;
+    --border-color: #334155;
+    --hover-color: #262626;
+}
+
+/* Future theme example - uncomment to add:
+[data-theme="forest"] {
+  --bg-color: #1a3a2a;
+  --text-color: #e0f2e0;
+  --primary-color: #4ade80;
+  --secondary-color: #86efac;
+  --border-color: #2d5a3d;
+  --hover-color: #234a34;
+}
+*/
+
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   LAYOUT
+   ======================================== */
+
+.app-header {
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.theme-toggle {
+    min-width: 110px;
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.theme-toggle:hover {
+    background-color: var(--hover-color);
+}
+
+.page-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    padding-bottom: 6rem; /* Space for bottom nav */
+}
+
+/* Bottom Navigation */
+.app-nav-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: var(--bg-color);
+    border-top: 1px solid var(--border-color);
+    z-index: 100;
+}
+
+.nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1.5rem;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    font-size: 1.5rem;
+}
+
+.nav-link span {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background-color: var(--hover-color);
+}
+
+.nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* ========================================
+   TIMER COMPONENTS
+   ======================================== */
+
+.timer-display {
+    font-size: 6rem;
+    font-weight: 300;
+    margin: 2rem 0;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.btn {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+}
+
+.interval-selector {
+    margin: 2rem 0;
+}
+
+.interval-selector label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+.interval-selector select {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ========================================
+   FORM ELEMENTS
+   ======================================== */
+
+input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+}
+
+input[type="number"] {
+    font-family: inherit;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .timer-display {
+        font-size: 4rem;
+    }
+
+    .timer-controls {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .nav-link {
+        padding: 0.5rem 1rem;
+    }
+
+    .nav-link span {
+        font-size: 0.7rem;
+    }
+
+    .theme-toggle {
+        min-width: 100px;
+        font-size: 0.85rem;
+    }
+}
