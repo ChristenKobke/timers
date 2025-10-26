@@ -251,12 +251,12 @@ import { useTheme } from '../composables/useTheme'
 import { useSounds } from '../composables/useSounds'
 import { useStats } from '../composables/useStats'
 
-const props = defineProps<{
+defineProps<{
   isOpen: boolean
 }>()
 
 const emit = defineEmits<{
-  close: []
+  (e: 'close'): void
 }>()
 
 const { currentTheme, setTheme } = useTheme()

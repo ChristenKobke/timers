@@ -209,7 +209,6 @@ const {
   reset: resetTimer,
   setDuration,
   remainingSeconds,
-  totalSeconds
 } = useTimer(selectedDuration.value, 'timer')
 
 const nextBreakIn = computed(() => {

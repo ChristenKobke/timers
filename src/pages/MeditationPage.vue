@@ -96,7 +96,7 @@
         <div v-else class="custom-intervals">
           <div class="intervals-list">
             <div
-                v-for="(interval, index) in customIntervals"
+                v-for="(_, index) in customIntervals"
                 :key="index"
                 class="interval-item"
             >
